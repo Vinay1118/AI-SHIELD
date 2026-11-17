@@ -1,0 +1,22 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Datasets
+dataset/
+
+# Uploaded images
+static/uploads/*
+
+# Model files (large)
+models/*.pth
+models/*.pt
+
+# Environment and secrets
+.env
+
+# IDE/system files
+.vscode/
+.DS_Store

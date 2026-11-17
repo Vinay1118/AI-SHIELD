@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-SHIELD | Analysis Results</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #f8fafc;
+    background:
+      radial-gradient(circle at 15% 20%, #5424a855, transparent 35%),
+      radial-gradient(circle at 85% 80%, #07598555, transparent 35%),
+      #080b18;
+    overflow-x: hidden;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+header {
+    max-width: 1050px;
+    margin: auto;
+    padding: 28px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg,#67e8f9,#c084fc,#f9a8d4);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.complete {
+    color: #86efac;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+main {
+    width: min(92%, 850px);
+    margin: 45px auto;
+    animation: appear .7s ease both;
+}
+
+.heading { text-align: center; }
+.heading h1 {
+    font-size: clamp(32px,6vw,52px);
+    margin: 10px 0;
+    background: linear-gradient(90deg,#67e8f9,#c084fc,#f0abfc);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+.heading p { color: #94a3b8; }
+
+.panel {
+    margin-top: 32px;
+    padding: 30px;
+    border: 1px solid #ffffff20;
+    border-radius: 25px;
+    background: #141b31dc;
+    box-shadow: 0 25px 80px #0008;
+    backdrop-filter: blur(20px);
+}
+
+.result {
+    text-align: center;
+    padding: 22px 10px 30px;
+}
+
+.symbol {
+    width: 85px;
+    height: 85px;
+    margin: auto;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 38px;
+    background: #7c3aed22;
+    border: 1px solid #a78bfa;
+    box-shadow: 0 0 35px #8b5cf655;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% { box-shadow: 0 0 55px #8b5cf688; transform: scale(1.04); }
+}
+
+.prediction {
+    font-size: clamp(36px,8vw,60px);
+    font-weight: 900;
+    margin: 22px 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.real, .clean { color: #4ade80; text-shadow: 0 0 25px #4ade8066; }
+.fake, .adversarial { color: #fb7185; text-shadow: 0 0 25px #fb718566; }
+.unknown { color: #facc15; }
+
+.description { color: #94a3b8; font-size: 14px; }
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 25px 0;
+}
+
+.metric {
+    padding: 23px 15px;
+    text-align: center;
+    border: 1px solid #ffffff17;
+    border-radius: 17px;
+    background: #0b1327;
+}
+
+.metric span {
+    display: block;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.metric strong {
+    font-size: 29px;
+    color: #67e8f9;
+}
+
+.image-area {
+    text-align: center;
+    padding-top: 15px;
+}
+
+.image-area h3 { color: #c4b5fd; }
+
+.image-area img {
+    max-width: 100%;
+    max-height: 340px;
+    object-fit: contain;
+    border-radius: 17px;
+    border: 1px solid #67e8f9;
+    box-shadow: 0 0 30px #0891b233;
+}
+
+.filename {
+    color: #94a3b8;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.note {
+    margin-top: 24px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.actions {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.back {
+    display: inline-block;
+    padding: 15px 30px;
+    border-radius: 13px;
+    text-decoration: none;
+    font-weight: 800;
+    color: white;
+    background: linear-gradient(100deg,#0891b2,#7c3aed,#db2777);
+    box-shadow: 0 8px 30px #7c3aed55;
+    transition: .3s;
+}
+
+.back:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px #a855f777;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    padding: 25px;
+}
+
+@media(max-width:550px) {
+    .panel { padding: 20px; }
+    .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">✦ AI-SHIELD</div>
+    <div class="complete">● ANALYSIS COMPLETE</div>
+</header>
+
+<main>
+    <div class="heading">
+        <h1>Analysis Results</h1>
+        <p>Your image security analysis is complete.</p>
+    </div>
+
+    <section class="panel">
+        <div class="result">
+            <div class="symbol">✦</div>
+
+            {% set prediction = result.prediction|upper %}
+            {% set style = prediction|lower if prediction in ['REAL','FAKE','CLEAN','ADVERSARIAL'] else 'unknown' %}
+
+            <div class="prediction {{ style }}">
+                {{ prediction }}
+            </div>
+
+            <p class="description">
+                {% if result.module == 'deepfake' %}
+                    DEEPFAKE IMAGE DETECTION
+                {% else %}
+                    ADVERSARIAL IMAGE DETECTION
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="grid">
+            <div class="metric">
+                <span>PREDICTION CONFIDENCE</span>
+                <strong>
+                    {% if result.confidence != 'Not available' %}
+                        {{ result.confidence }}%
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </strong>
+            </div>
+
+            <div class="metric">
+                <span>MODEL VALIDATION ACCURACY</span>
+                <strong>
+                    {% if result.accuracy %}
+                        {{ result.accuracy }}%
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </strong>
+            </div>
+        </div>
+
+        <div class="image-area">
+            <h3>ANALYZED IMAGE</h3>
+            <img src="{{ image_url }}" alt="Analyzed image">
+            <p class="filename">{{ filename }}</p>
+        </div>
+
+        <p class="note">
+            Confidence is the model's score for its predicted class.
+            Validation accuracy is measured separately on the validation dataset.
+            These experimental predictions are not proof of authenticity.
+        </p>
+
+        <div class="actions">
+            <a href="/" class="back">↩ ANALYZE ANOTHER IMAGE</a>
+        </div>
+    </section>
+</main>
+
+<footer>AI-SHIELD · Intelligent Image Security System</footer>
+
+</body>
+</html>
